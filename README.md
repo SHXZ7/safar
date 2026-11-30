@@ -1,56 +1,107 @@
-# Welcome to your Expo app 👋
+# safar
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+A voice-first trip planner for Kerala. Say or type the trip you have in mind, and Safar builds a day-by-day plan with a map.
 
-## Get started
+Built with Expo (React Native), a Fastify + TypeScript backend, and open place data.
 
-1. Install dependencies
+## Screenshots
 
-   ```bash
-   npm install
-   ```
+<table>
+  <tr>
+    <td><img src="photos/01-welcome.jpg" width="200" alt="Welcome screen"></td>
+    <td><img src="photos/02-sign-in.jpg" width="200" alt="Sign-in sheet"></td>
+    <td><img src="photos/03-travel-style.jpg" width="200" alt="Travel style setup"></td>
+    <td><img src="photos/04-home.jpg" width="200" alt="Home"></td>
+  </tr>
+  <tr>
+    <td><img src="photos/05-filters.jpg" width="200" alt="Filters"></td>
+    <td><img src="photos/06-search.jpg" width="200" alt="Search"></td>
+    <td><img src="photos/07-place.jpg" width="200" alt="Place page"></td>
+    <td><img src="photos/08-planner.jpg" width="200" alt="Trip planner"></td>
+  </tr>
+  <tr>
+    <td><img src="photos/09-trip-plan.jpg" width="200" alt="Trip plan"></td>
+    <td><img src="photos/10-map.jpg" width="200" alt="Plan on the map"></td>
+    <td><img src="photos/11-saved-plans.jpg" width="200" alt="Saved plans"></td>
+    <td><img src="photos/12-guides.jpg" width="200" alt="Guides and drivers"></td>
+  </tr>
+  <tr>
+    <td><img src="photos/13-chat.jpg" width="200" alt="Chat"></td>
+    <td><img src="photos/14-profile.jpg" width="200" alt="Profile"></td>
+  </tr>
+</table>
 
-2. Start the app
+The screenshots come from the web build at iPhone size, inside a drawn phone frame.
 
-   ```bash
-   npx expo start
-   ```
+## Features
 
-In the output, you'll find options to open the app in a
+- Plan a trip by voice or text, with follow-up questions for missing details
+- Edit a saved plan by voice and review the changes before keeping them
+- See the stops of each day on a map
+- Browse about 1,900 Kerala places with search, filters and pages
+- Email sign-up and sign-in, with a profile for travel preferences and saved trips
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+## Project layout
 
-You can start developing by editing the files inside the **src/app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+| Folder | What it holds |
+|---|---|
+| [`frontend/`](frontend) | Expo app (Expo SDK 58, Expo Router) for iOS, Android and web |
+| [`backend/`](backend) | Fastify API: planner, voice transcription, places, sign-in and profiles |
+| [`data/`](data) | Kerala place catalog and the scripts that build it |
+| [`docs/`](docs) | Plans, design mockups and the sign-up email template |
 
-## Get a fresh project
+## Getting started
 
-When you're ready, run:
+You need Node.js 22, and keys for [Groq](https://console.groq.com) (planner), [Sarvam AI](https://www.sarvam.ai) (voice) and [Supabase](https://supabase.com) (accounts).
+
+### 1. Backend
 
 ```bash
-npm run reset-project
+cd backend
+npm install
+cp .env.example .env    # then fill in the keys
+npm run dev             # http://localhost:3000
 ```
 
-This command will move the starter code to the **example** directory and create a blank **src/app** directory where you can start developing.
+For the database and email sign-in, follow [`backend/AUTH_SETUP.md`](backend/AUTH_SETUP.md).
 
-### Other setup steps
+### 2. App
 
-- To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
-- If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
-- Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
+```bash
+cd frontend
+npm install
+npx expo start
+```
 
-## Learn more
+Scan the QR code with Expo Go. The app looks for the backend on the same computer that runs Expo. To point it somewhere else, create `frontend/.env`:
 
-To learn more about developing your project with Expo, look at the following resources:
+```bash
+EXPO_PUBLIC_API_URL=http://YOUR-COMPUTER-IP:3000
+```
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+Never put secret keys in `EXPO_PUBLIC_` variables; they are bundled into the app.
 
-## Join the community
+## Tests
 
-Join our community of developers creating universal apps.
+| Where | Commands |
+|---|---|
+| `frontend/` | `npm test`, `npx tsc --noEmit`, `npx expo lint` |
+| `backend/` | `npm test`, `npx tsc --noEmit` |
+| project root | `npm install`, `npm test` (place data) |
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+## Current limits
+
+- Phone sign-in is a demo: no SMS is sent and nothing is saved. Use email for an account.
+- Guides, drivers and chat use sample data, and booking requests are not delivered.
+- Few places have an entry fee or opening hours on record. Plans do not include real road distances, live transport or stay prices.
+- The planner and voice routes have no sign-in or request limit, so run the backend only on a network you trust.
+
+## Data and credits
+
+- Places: © OpenStreetMap contributors, [ODbL](https://opendatacommons.org/licenses/odbl/). The catalog is derived from it.
+- Wikidata: CC0.
+- Descriptions: Wikipedia, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+- Photos, including those visible in the screenshots: Wikimedia Commons contributors. Each photo has its own credit and licence, stored with the catalog.
+- Map tiles in the web build: © OpenStreetMap contributors.
+
+More detail in [`data/README.md`](data/README.md).

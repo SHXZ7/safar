@@ -30,8 +30,10 @@ yarn-error.*
 .DS_Store
 *.pem
 
-# local env files
-.env*.local
+# local env files hold secret keys; only the example is shared
+.env
+.env.*
+!.env.example
 
 # typescript
 *.tsbuildinfo
@@ -41,3 +43,14 @@ example
 # generated native folders
 /ios
 /android
+
+# Local homepage build and browser verification artifacts
+frontend/.home-preview-export/
+frontend/.home-preview-artifacts/
+
+# Downloaded map and wiki records; rebuild with data/fetch_open_data.mjs
+data/raw/
+
+# Python caches
+__pycache__/
+.pytest_cache/

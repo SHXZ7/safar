@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Safar home redesign (design proposal)</title>
+<style>
+  :root { --bg:#F5F6F1; --ink:#13241B; --muted:#6A756C; --green:#143F2D; --tint:#E9F0E2; --line:#E3E6DC; --lime:#D6EF99; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:"Segoe UI", system-ui, sans-serif; color:var(--ink); background:#D9DDD4; padding:32px; display:flex; flex-direction:column; gap:32px; align-items:flex-start; }
+  .phone { width:393px; background:var(--bg); border-radius:44px; overflow:hidden; position:relative; }
+  .phone.fixed { height:852px; }
+  .status { height:48px; display:flex; align-items:center; justify-content:space-between; padding:6px 28px 0; font-size:15px; font-weight:700; }
+  .bars { display:flex; gap:6px; align-items:center; }
+  .bars i { display:block; width:18px; height:11px; border-radius:3px; background:var(--ink); }
+  .content { padding:8px 20px 0; }
+  .row { display:flex; align-items:center; justify-content:space-between; gap:12px; }
+  svg { display:block; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
+  .circle { width:46px; height:46px; border-radius:50%; background:#fff; display:flex; align-items:center; justify-content:center; box-shadow:0 4px 14px rgba(20,50,35,.07); flex:none; }
+  .brand { display:flex; align-items:center; gap:10px; font-size:20px; font-weight:800; letter-spacing:-.6px; }
+  .compass { width:28px; height:28px; border-radius:50%; background:#204F3B; position:relative; }
+  .compass:before { content:""; position:absolute; inset:3px; border-radius:50%; border:1.3px solid rgba(255,255,255,.45); }
+  .compass:after { content:""; position:absolute; left:11px; top:6px; width:6px; height:16px; background:linear-gradient(#BFE754 50%,#fff 50%); clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%); transform:rotate(45deg); }
+  .demo { font-size:9px; font-weight:800; color:#725A2C; background:#F5EAD2; border-radius:8px; padding:4px 7px; letter-spacing:.4px; }
+  .avatar { font-size:14px; font-weight:800; color:var(--green); border:3px solid #fff; background:var(--tint); }
+  .greet { margin-top:14px; font-size:15px; font-weight:600; color:var(--muted); }
+  h1 { font-size:30px; line-height:36px; font-weight:800; letter-spacing:-1.2px; }
+  .origin { display:inline-flex; align-items:center; gap:8px; margin-top:8px; background:#fff; border-radius:30px; padding:9px 14px 9px 12px; font-size:12.5px; color:var(--muted); box-shadow:0 4px 14px rgba(20,50,35,.05); }
+  .origin b { color:var(--green); }
+  .voice { margin-top:14px; border-radius:26px; background:var(--green); color:#fff; padding:15px 18px 2px; position:relative; overflow:hidden; }
+  .voice:after { content:""; position:absolute; width:210px; height:210px; border-radius:50%; border:32px solid rgba(214,239,153,.06); right:-70px; top:-60px; }
+  .eyebrow { font-size:9.5px; font-weight:800; letter-spacing:1.6px; color:#8A968B; }
+  .voice .eyebrow { color:#CFE5B5; }
+  .voice-main { display:flex; align-items:center; gap:14px; padding:7px 0 11px; position:relative; z-index:1; }
+  .voice h2 { font-size:20px; line-height:24px; letter-spacing:-.6px; }
+  .voice p { font-size:11.5px; color:#BBD0BD; margin-top:5px; }
+  .mic { width:56px; height:56px; border-radius:50%; background:#fff; color:var(--green); display:flex; align-items:center; justify-content:center; flex:none; box-shadow:0 0 0 6px rgba(214,239,153,.28); }
+  .voice-foot { display:flex; justify-content:space-between; align-items:center; border-top:1px solid rgba(255,255,255,.14); height:40px; font-size:11.5px; color:#BBD0BD; position:relative; z-index:1; }
+  .voice-foot b { color:#fff; }
+  .chips { display:flex; gap:9px; margin:14px -20px 0; padding:2px 20px; overflow:hidden; }
+  .chip { display:flex; align-items:center; gap:9px; background:#fff; border:1px solid var(--line); border-radius:40px; padding:5px 18px 5px 5px; font-size:13.5px; font-weight:600; white-space:nowrap; flex:none; }
+  .chip img { width:36px; height:36px; border-radius:50%; object-fit:cover; }
+  .chip.on { background:var(--green); border-color:var(--green); color:#fff; }
+  .section { display:flex; align-items:flex-end; justify-content:space-between; margin:18px 0 12px; gap:12px; }
+  h3 { font-size:22px; letter-spacing:-.7px; margin-top:2px; }
+  .count { font-size:11.5px; color:var(--muted); padding-bottom:3px; }
+  .link { font-size:12.5px; font-weight:800; color:var(--green); padding-bottom:3px; }
+  .card { height:290px; border-radius:30px; overflow:hidden; position:relative; margin-bottom:14px; color:#fff; background:#315B46; }
+  .card > img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+  .card:after { content:""; position:absolute; inset:0; background:linear-gradient(180deg,rgba(5,20,12,.12) 0%,rgba(5,20,12,0) 38%,rgba(5,20,12,.82) 100%); }
+  .tag { position:absolute; z-index:1; left:16px; top:16px; font-size:10px; font-weight:800; letter-spacing:.8px; background:rgba(15,35,25,.5); border:1px solid rgba(255,255,255,.25); border-radius:30px; padding:9px 14px; backdrop-filter:blur(8px); }
+  .info { position:absolute; z-index:1; left:20px; right:86px; bottom:18px; }
+  .where { display:flex; align-items:center; gap:6px; font-size:12.5px; opacity:.92; }
+  .info h4 { font-size:23px; line-height:28px; letter-spacing:-.5px; margin-top:3px; }
+  .info p { font-size:11.5px; line-height:16px; opacity:.82; margin-top:4px; }
+  .go { position:absolute; z-index:1; right:16px; bottom:16px; width:52px; height:52px; border-radius:50%; background:#fff; color:var(--ink); display:flex; align-items:center; justify-content:center; }
+  .trip { display:flex; gap:14px; align-items:center; background:#fff; border-radius:28px; padding:12px; box-shadow:0 6px 20px rgba(20,50,35,.06); }
+  .trip img { width:84px; height:96px; border-radius:20px; object-fit:cover; flex:none; }
+  .trip div.t { flex:1; min-width:0; font-size:12px; color:var(--muted); line-height:18px; }
+  .trip h4 { font-size:19px; color:var(--ink); line-height:25px; }
+  .trip .budget { color:var(--green); font-weight:600; font-size:11.5px; }
+  .dark-go { width:44px; height:44px; border-radius:50%; background:var(--green); color:#fff; display:flex; align-items:center; justify-content:center; flex:none; }
+  .card.region { height:150px; margin-bottom:0; }
+  .region .info { bottom:18px; }
+  .note { font-size:11.5px; line-height:17px; color:var(--muted); margin:12px 4px 0; }
+  .foot { text-align:center; font-size:10px; letter-spacing:.5px; line-height:18px; color:#8A958B; border-top:1px solid var(--line); margin-top:26px; padding:18px 0 22px; }
+  .nav { background:#fff; border-radius:30px 30px 0 0; display:flex; padding:14px 8px 26px; box-shadow:0 -8px 28px rgba(20,50,35,.09); }
+  .fixed .nav { position:absolute; left:0; right:0; bottom:0; z-index:5; }
+  .tab { flex:1; display:flex; flex-direction:column; align-items:center; gap:5px; font-size:11.5px; font-weight:600; color:#27332C; }
+  .tab.on { color:#1E7A4C; font-weight:800; }
+  .tab.on svg.home { fill:#1E7A4C; stroke:#1E7A4C; }
+  /* state board */
+  .board { display:grid; grid-template-columns:repeat(3,393px); gap:20px; align-items:start; }
+  .state { background:var(--bg); border-radius:28px; padding:18px 20px 20px; }
+  .state > label { display:block; font-size:12px; font-weight:800; color:#fff; background:#55625A; border-radius:8px; padding:5px 10px; margin-bottom:14px; width:max-content; }
+  .panel { background:#fff; border-radius:26px; padding:18px; box-shadow:0 6px 20px rgba(20,50,35,.06); }
+  .panel h5 { font-size:15px; margin-bottom:10px; }
+  .field { border:1.5px solid var(--line); border-radius:18px; padding:15px 16px; font-size:14px; color:#9AA39A; }
+  .field.tall { height:104px; }
+  .sub { font-size:12px; line-height:18px; color:var(--muted); margin-top:10px; }
+  .err { color:#B42318; font-size:12px; margin-top:8px; }
+  .actions { display:flex; align-items:center; gap:18px; margin-top:12px; }
+  .btn { background:var(--green); color:#fff; border-radius:30px; padding:13px 22px; font-size:13.5px; font-weight:700; }
+  .soft { background:var(--tint); border-radius:26px; padding:20px; }
+  .warn { background:#FBEEE2; }
+  .soft h5 { font-size:16px; color:var(--green); }
+  .loading { height:200px; border-radius:30px; background:var(--tint); display:flex; flex-direction:column; gap:14px; align-items:center; justify-content:center; font-size:12.5px; color:var(--muted); }
+  .spin { width:30px; height:30px; border-radius:50%; border:3px solid #BFD0BC; border-top-color:var(--green); }
+</style>
+</head>
+<body>
+<div id="screen"></div>
+<div id="full"></div>
+<div id="states" class="board"></div>
+<script>
+const img = id => `../../../frontend/assets/destinations/osm_node_${id}.jpg`;
+const icon = (name, size = 22) => {
+  const paths = {
+    pin: '<path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>',
+    arrow: '<path d="M7 17 17 7M8 7h9v9"/>',
+    right: '<path d="M5 12h14M13 6l6 6-6 6"/>',
+    mic: '<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/>',
+    home: '<path d="M4 10.5 12 4l8 6.5V19a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 19z"/>',
+    plans: '<path d="M3.5 6.5 9 4l6 2.5L20.500 4v13.500L15 20l-6-2.500L3.500 20zM9 4v13.500M15 6.500V20"/>',
+    agents: '<circle cx="9" cy="8" r="3.2"/><path d="M3.5 20c0-3.500 2.500-5.800 5.500-5.800s5.500 2.300 5.500 5.800"/><circle cx="17" cy="9.5" r="2.4"/><path d="M16.500 14.300c2.600 0 4.200 1.900 4.200 4.700"/>',
+    chat: '<path d="M20.5 11.500c0 4.100-3.800 7.300-8.500 7.300-1 0-2-.15-2.900-.45L4 20l1.4-3.600c-1.200-1.300-1.900-3-1.9-4.900 0-4.100 3.800-7.300 8.500-7.300s8.500 3.200 8.5 7.3z"/>',
+    profile: '<circle cx="12" cy="8" r="3.8"/><path d="M5 20.500c0-3.900 3.100-6.300 7-6.300s7 2.400 7 6.300"/>',
+  };
+  return `<svg class="${name}" width="${size}" height="${size}" viewBox="0 0 24 24">${paths[name]}</svg>`;
+};
+const status = '<div class="status"><span>9:41</span><span class="bars"><i></i><i></i></span></div>';
+const header = ({ demo, initials }) => `<div class="row">
+  <div class="brand"><div class="circle"><div class="compass"></div></div>Safar ${demo ? '<span class="demo">DEMO</span>' : ''}</div>
+  <div class="circle avatar">${initials}</div></div>`;
+const intro = `<div class="greet">Good afternoon, Anita 👋</div><h1>Where to next?</h1>
+  <div class="origin">${icon('pin', 15)}<span>Starting from <b>Kovalam</b></span><b>· Change</b></div>`;
+const voice = `<div class="voice"><div class="eyebrow">✦ YOUR NEXT GOOD STORY</div>
+  <div class="voice-main"><div style="flex:1"><h2>A good trip starts<br>with your idea.</h2><p>Say a place. We’ll work out the details.</p></div><div class="mic">${icon('mic', 28)}</div></div>
+  <div class="voice-foot"><span>English · from your profile</span><b>Type instead →</b></div></div>`;
+const chips = '<div class="chips">' + [['All places', '2013145760'], ['Day trip', '582568263'], ['Nature', '2013145764'], ['Coast', '312999730'], ['Food & streets', '289607576'], ['Culture', '600348749']]
+  .map(([label, id], i) => `<div class="chip ${i ? '' : 'on'}"><img src="${img(id)}">${label}</div>`).join('') + '</div>';
+const section = (eyebrow, title, right = '') => `<div class="section"><div><div class="eyebrow">${eyebrow}</div><h3>${title}</h3></div>${right}</div>`;
+const places = [
+  ['312999730', 'BY THE SEA', 'Kovalam', 'Samudra Beach', 'Matches your nature preference · In your starting city, Kovalam'],
+  ['582568263', 'WATER & WILDERNESS', 'Athirappilly', 'Vazhachal Falls', 'Matches your nature preference'],
+  ['1124400517', 'BY THE SEA', 'Thrissur', 'Nattika Beach', 'Matches your nature preference'],
+  ['2013145760', 'WATER & WILDERNESS', 'Athirappilly', 'Athirappilly Falls', 'Matches your nature preference'],
+  ['2013145764', 'WATER & WILDERNESS', 'Athirappilly', 'Charpa Waterfall', 'Matches your nature preference'],
+  ['289607576', 'LOCAL DISCOVERIES', 'Kozhikode', 'Mittayi Theruvu (S M Street)', 'From the Kerala planning catalog'],
+  ['600348749', 'LOCAL DISCOVERIES', 'Fort Kochi', 'Vasco da Gama Square', 'From the Kerala planning catalog'],
+];
+const cards = places.map(([id, tag, area, name, reason]) => `<div class="card"><img src="${img(id)}"><span class="tag">${tag}</span>
+  <div class="info"><div class="where">${icon('pin', 15)}${area} · Kerala</div><h4>${name}</h4><p>${reason}</p></div><div class="go">${icon('arrow')}</div></div>`).join('');
+const trip = `<div class="trip"><img src="${img('312999730')}"><div class="t"><div class="eyebrow">SAVED PLAN</div><h4>Kovalam</h4>1 day · From Kannur<div class="budget">Estimated ₹3,200 · Limit ₹5,000</div></div><div class="dark-go">${icon('arrow', 20)}</div></div>`;
+const region = `<div class="card region"><img src="${img('2013145760')}"><div class="info"><div class="where">${icon('pin', 15)}Planning region</div><h4>Kerala</h4><p>7 places with planning details</p></div><div class="go">${icon('right')}</div></div>
+  <div class="note">More regions will appear as their data is curated. Suggestions are places to plan around, not live bookings or availability.</div>`;
+const footer = demo => `<div class="foot">${demo ? 'DEMO SESSION · YOUR CHANGES ARE TEMPORARY' : 'MADE FOR YOUR KIND OF JOURNEY'}<br>Place data: OpenStreetMap contributors.</div>`;
+const nav = '<div class="nav">' + [['home', 'Home'], ['plans', 'Plans'], ['agents', 'Agents'], ['chat', 'Chat'], ['profile', 'Profile']]
+  .map(([key, label], i) => `<div class="tab ${i ? '' : 'on'}">${icon(key, 25)}${label}</div>`).join('') + '</div>';
+const body = `${header({ initials: 'AN' })}${intro}${voice}${chips}
+  ${section('A LITTLE INSPIRATION', 'Places to explore', '<span class="count">7 places</span>')}${cards}
+  ${section('PICK UP YOUR NEXT CHAPTER', 'Continue planning', '<span class="link">See all →</span>')}${trip}
+  ${section('LOCAL KNOWLEDGE FIRST', 'Our planning regions')}${region}${footer(false)}`;
+document.getElementById('screen').innerHTML = `<div class="phone fixed">${status}<div class="content">${body}</div>${nav}</div>`;
+document.getElementById('full').innerHTML = `<div class="phone">${status}<div class="content">${body}</div>${nav}</div>`;
+const state = (label, html) => `<div class="state"><label>${label}</label>${html}</div>`;
+const soft = (title, text, link, warn) => `<div class="soft ${warn ? 'warn' : ''}"><h5>${title}</h5>${text ? `<div class="sub">${text}</div>` : ''}${link ? `<div class="link" style="margin-top:12px">${link}</div>` : ''}</div>`;
+document.getElementById('states').innerHTML = [
+  state('Demo session, no starting city', `${header({ demo: true, initials: 'S' })}<div class="greet">Good afternoon 👋</div><h1>Where to next?</h1><div class="origin">${icon('pin', 15)}<span>Set your starting city</span><b>· Add →</b></div>${footer(true)}`),
+  state('Edit starting city', `<div class="panel"><h5>Where will your trips start?</h5><div class="field">City or locality</div><div class="sub">Saved to your account. You can change it for individual trips.</div><div class="err">Could not save your starting city.</div><div class="actions"><span class="btn">Save starting city</span><span class="link">Cancel</span></div></div><div class="sub">Demo session: “Saved to this temporary demo profile. You can change it for individual trips.” While saving: “Saving…”.</div>`),
+  state('Type instead', `<div class="panel"><h5>What kind of break are you thinking of?</h5><div class="field tall">A destination, a quick escape, or an idea…</div><div class="actions"><span class="btn">Let’s plan →</span><span class="link">Cancel</span></div></div>`),
+  state('Profile could not load', soft('We couldn’t load your account.', 'Retry to see your saved trips and use your own planning preferences.', 'Retry profile →', true) + `<div class="origin">${icon('pin', 15)}Your profile needs a retry</div><div class="sub">Voice card shows: “Load your profile to personalize a plan.” and is disabled. Saved trips show: “Your saved trips will appear once your profile loads.”</div>`),
+  state('Loading', `<div class="origin" style="margin:0 0 14px">${icon('pin', 15)}Loading your profile…</div><div class="loading"><div class="spin"></div>Finding places in our planning catalog…</div><div style="height:12px"></div>${soft('Loading your saved plans…')}`),
+  state('Places could not load', soft('Suggestions couldn’t load.', 'Check your connection, then try again.', 'Retry suggestions →')),
+  state('Filter with no places', soft('No places match this filter yet.', '', 'Explore all supported places →')),
+  state('No saved trip yet', soft('Your first trip starts here.', 'Choose somewhere above or tell us your idea. Your saved itinerary will appear here.', 'Plan your first trip →')),
+  state('Older saved records only', soft('Your saved places are waiting.', 'These older records do not have full itineraries attached. Open Saved Trips to review them.', 'Open saved trips →')),
+].join('');
+</script>
+</body>
+</html>
