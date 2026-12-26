@@ -5,9 +5,9 @@
   "main": "dist/server.js",
   "type": "module",
   "scripts": {
-    "dev": "node init && tsx watch src/server.ts",
-    "build": "node init && tsc",
-    "start": "node init && node dist/server.js",
+    "dev": "tsx watch src/server.ts",
+    "build": "tsc",
+    "start": "node dist/server.js",
     "test": "tsx --import ./scripts/test-env.mjs --test src/**/__tests__/*.test.ts"
   },
   "dependencies": {

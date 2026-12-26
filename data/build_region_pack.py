@@ -13,8 +13,6 @@ import time
 from typing import Any, Dict, List, Optional, Tuple
 import requests
 
-import utils.transport
-import utils.session
 OVERPASS_MIRRORS = [
     "https://overpass-api.de/api/interpreter",
     "https://overpass.kumi.systems/api/interpreter",
